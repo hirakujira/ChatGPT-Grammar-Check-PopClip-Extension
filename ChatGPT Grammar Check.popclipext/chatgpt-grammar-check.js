@@ -37,9 +37,10 @@ const checkGrammar = async (input, options) => {
       timeout: 30000 // 30 second timeout
     });
 
-    const prompt = `You are now a grammar and style corrector. Your only task is to revise the following text by fixing grammar, punctuation, and phrasing errors while preserving the original meaning and tone. Do not add explanations, translations, notes, or additional output. Output only the corrected version in the same language as the input.
-
-Here is the text to correct:\n\n`;
+    // Use custom prompt from options, or fall back to default
+    const defaultPrompt = `You are now a grammar and style corrector. Your only task is to revise the following text by fixing grammar, punctuation, and phrasing errors while preserving the original meaning and tone. Do not add explanations, translations, notes, or additional output. Output only the corrected version in the same language as the input.`;
+    
+    const prompt = options.systemPrompt || defaultPrompt;
 
     const model = options.model || "gpt-4.1-nano";
 
