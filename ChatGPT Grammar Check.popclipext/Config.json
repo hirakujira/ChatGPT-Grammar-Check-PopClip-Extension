@@ -50,6 +50,13 @@
       "type": "string",
       "defaultValue": "https://api.openai.com/v1",
       "description": "Custom API base URL (optional)"
+    },
+    {
+      "identifier": "systemPrompt",
+      "label": "System Prompt",
+      "type": "string",
+      "defaultValue": "You are now a grammar and style corrector. Your only task is to revise the following text by fixing grammar, punctuation, and phrasing errors while preserving the original meaning and tone. Do not add explanations, translations, notes, or additional output. Output only the corrected version in the same language as the input.",
+      "description": "Customize the system prompt to control how ChatGPT processes the text"
     }
   ]
 }
